@@ -16,6 +16,7 @@ chrome.runtime.onMessage.addListener(function (msg, sender) {
   chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: b.color });
   chrome.storage.local.set({
     lastState: {
+      site: msg.site,
       status: msg.status,
       currentUser: msg.currentUser,
       expected: msg.expected,

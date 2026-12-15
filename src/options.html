@@ -15,14 +15,21 @@
 </head>
 <body>
 <h1>アカウント番人 - 設定</h1>
-<p>サイトごとに「本来このアカウントで入っているはず」という想定アカウントを登録します。違うアカウントでログインしていたら、ページ上部に赤い帯とバッジで警告します。</p>
+<p>サイトごとに「本来このアカウントで入っているはず」という想定アカウントを登録します。違うアカウントでログインしていたら、ページ上部に赤い帯とバッジで警告します。Museが自律操作で複数アカウントを使い分けるときの、取り違え防止が目的です。</p>
 
 <label for="github-expected">GitHub の想定アカウント（ユーザー名）</label>
-<input id="github-expected" type="text" placeholder="例：ookamimuse" autocomplete="off">
+<input id="github-expected" type="text" placeholder="例：rock8six" autocomplete="off">
+
+<label for="x-expected">X の想定アカウント（ハンドル、@なし）</label>
+<input id="x-expected" type="text" placeholder="例：ookamimuse" autocomplete="off">
+
+<label for="cf-expected">Cloudflare の想定アカウント（アカウントID）</label>
+<input id="cf-expected" type="text" placeholder="ダッシュボードのURLに出る32桁のID" autocomplete="off">
+
 <button id="save">保存</button><span id="saved"></span>
 
 <div class="note">
-  <p>この拡張機能はパスワードを保存・入力しません。ログイン中アカウント名をページから読み取り、想定と照合するだけです。外部通信は一切しません。対応サイトは v0.1 では GitHub のみです。</p>
+  <p>この拡張機能はパスワードを保存・入力しません。ログイン中のアカウントをページから読み取り、想定と照合するだけです。外部通信は一切しません。対応サイトは GitHub / X / Cloudflare です。</p>
 </div>
 <script src="options.js"></script>
 </body>
