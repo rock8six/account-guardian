@@ -1,1 +1,36 @@
-{"action":{"default_popup":"src/popup.html","default_title":"アカウント番人"},"background":{"service_worker":"src/background.js"},"content_scripts":[{"js":["src/logic.js","src/content.js"],"matches":["https://github.com/*"],"run_at":"document_idle"}],"description":"ログイン中のアカウントを取り違えないための番人。想定アカウントと違うアカウントで入っていたら、ページ上とバッジで警告します。パスワードは扱いません。","host_permissions":["https://github.com/*"],"manifest_version":3,"name":"アカウント番人","options_page":"src/options.html","permissions":["storage"],"version":"0.1.0"}
+{
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "アカウント番人"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "src/logic.js",
+        "src/content.js"
+      ],
+      "matches": [
+        "https://github.com/*",
+        "https://x.com/*",
+        "https://dash.cloudflare.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Museが自律操作で複数アカウントを使い分けるときの取り違え防止。想定アカウントと違うアカウントで入っていたら、ページ上とバッジで警告します。パスワードは扱いません。",
+  "host_permissions": [
+    "https://github.com/*",
+    "https://x.com/*",
+    "https://dash.cloudflare.com/*"
+  ],
+  "manifest_version": 3,
+  "name": "アカウント番人",
+  "options_page": "src/options.html",
+  "permissions": [
+    "storage"
+  ],
+  "version": "0.2.0"
+}
