@@ -7,16 +7,30 @@ var LABEL = {
   out: "ログインしていません"
 };
 
+var SITE_LABEL = {
+  "github.com": "GitHub",
+  "x.com": "X",
+  "dash.cloudflare.com": "Cloudflare"
+};
+
+function fmt(site, v) {
+  if (!v) return null;
+  return site === "dash.cloudflare.com" ? v : "@" + v;
+}
+
 chrome.storage.local.get({ lastState: null }, function (data) {
   var s = data.lastState;
   if (!s) {
-    document.getElementById("status").textContent = "GitHubのページを開くと判定します";
+    document.getElementById("status").textContent =
+      "対応サイト（GitHub / X / Cloudflare）のページを開くと判定します";
     return;
   }
+  document.getElementById("site").textContent =
+    (SITE_LABEL[s.site] || s.site || "") + (s.site ? "（" + s.site + "）" : "");
   document.getElementById("current").textContent =
-    s.currentUser ? "@" + s.currentUser : "（なし）";
+    fmt(s.site, s.currentUser) || "（なし）";
   document.getElementById("expected").textContent =
-    s.expected ? "@" + s.expected : "未設定";
+    fmt(s.site, s.expected) || "未設定";
   var el = document.getElementById("status");
   el.textContent = LABEL[s.status] || s.status;
   el.classList.add(s.status);
